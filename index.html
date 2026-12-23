@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8e4e8">
+    <title>A Little Universe For You | Birthday Surprise</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background Animations -->
+    <div id="floating-hearts" aria-hidden="true"></div>
+    <div id="sparkles" aria-hidden="true"></div>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Background Music -->
+    <audio id="background-music" loop preload="none"></audio>
+
+    <button id="music-toggle" aria-label="Toggle music">
+        ♫
+    </button>
+
+    <!-- Progress Indicator -->
+    <div class="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <main id="birthday-experience">
+
+        <!-- PAGE 1: SECRET ENVELOPE -->
+
+        <section class="page active" id="page-1">
+
+            <span class="eyebrow">A LITTLE SURPRISE</span>
+
+            <h1>Something Special<br>Just For You</h1>
+
+            <p>Some feelings are too beautiful to put into ordinary words.</p>
+
+            <button class="envelope-container"
+                    id="envelope"
+                    onclick="openEnvelope()"
+                    aria-label="Open your birthday letter">
+
+                <span class="envelope-back"></span>
+
+                <span class="envelope-letter">
+                    <span>For My Favourite Person</span>
+                    <span>With all my love ♡</span>
+                </span>
+
+                <span class="envelope-front"></span>
+                <span class="envelope-flap"></span>
+                <span class="wax-seal">♥</span>
+
+            </button>
+
+            <p class="tap-hint">Tap the envelope to open</p>
+
+            <span class="small-note">Made with love, especially for you.</span>
+
+        </section>
+
+
+        <!-- PAGE 2: WELCOME LETTER -->
+
+        <section class="page" id="page-2" hidden>
+
+            <div class="letter-card">
+
+                <span class="decorative-heart">♡</span>
+
+                <span class="eyebrow">A MESSAGE FROM MY HEART</span>
+
+                <h2>To My Favourite Person,</h2>
+
+                <p id="typing-message">
+                    Today is not just another day.
+                    It is a reminder of how beautiful the world
+                    became when you entered it.
+                </p>
+
+                <p>
+                    I wanted to create something a little different,
+                    something that could hold a few of the feelings
+                    I cannot always express in words.
+                </p>
+
+                <p class="signature">With all my heart ♡</p>
+
+                <button class="primary-btn" onclick="goToPage(3)">
+                    Let Our Little Journey Begin →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 3: BIRTHDAY COUNTDOWN -->
+
+        <section class="page" id="page-3" hidden>
+
+            <span class="eyebrow">EVERY SECOND IS SPECIAL</span>
+
+            <h2>Counting Down To Your Special Day</h2>
+
+            <p>The world deserves to celebrate someone like you.</p>
+
+            <div class="countdown">
+
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Days</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Hours</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <small>Minutes</small>
+                </div>
+
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Seconds</small>
+                </div>
+
+            </div>
+
+            <p id="countdown-message">A beautiful moment awaits.</p>
+
+            <button class="primary-btn" onclick="goToPage(4)">
+                Your Birthday Surprise →
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 4: HAPPY BIRTHDAY -->
+
+        <section class="page" id="page-4" hidden>
+
+            <div id="balloons" aria-hidden="true"></div>
+
+            <span class="eyebrow">TODAY IS ALL ABOUT YOU</span>
+
+            <div class="birthday-decoration">✦ ♡ ✦</div>
+
+            <h1 class="birthday-title">Happy Birthday!</h1>
+
+            <h2 class="person-name" id="birthday-name">My Love</h2>
+
+            <p>
+                May your life always be filled with happiness,
+                beautiful moments, endless laughter,
+                and all the love your heart deserves.
+            </p>
+
+            <p class="romantic-quote">
+                If I could give you one thing in life,
+                I would give you the ability to see yourself
+                through my eyes.
+            </p>
+
+            <button class="primary-btn" onclick="goToPage(5)">
+                Let's Revisit Our Memories →
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 5: BEAUTIFUL MEMORIES -->
+
+        <section class="page" id="page-5" hidden>
+
+            <span class="eyebrow">MOMENTS I TREASURE</span>
+
+            <h2>Our Beautiful Memories</h2>
+
+            <p>Some moments become a part of our hearts forever.</p>
+
+            <div class="memory-gallery">
+
+                <figure class="polaroid">
+                    <div class="memory-photo" id="memory-photo-1">
+                        <span>♡</span>
+                    </div>
+                    <figcaption>Where it all began.</figcaption>
+                </figure>
+
+                <figure class="polaroid">
+                    <div class="memory-photo" id="memory-photo-2">
+                        <span>♡</span>
+                    </div>
+                    <figcaption>My favourite moments.</figcaption>
+                </figure>
+
+                <figure class="polaroid">
+                    <div class="memory-photo" id="memory-photo-3">
+                        <span>♡</span>
+                    </div>
+                    <figcaption>Memories close to my heart.</figcaption>
+                </figure>
+
+                <figure class="polaroid">
+                    <div class="memory-photo" id="memory-photo-4">
+                        <span>♡</span>
+                    </div>
+                    <figcaption>And so many more to come.</figcaption>
+                </figure>
+
+            </div>
+
+            <button class="primary-btn" onclick="goToPage(6)">
+                A Few Things I Love About You →
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 6: REASONS YOU ARE SPECIAL -->
+
+        <section class="page" id="page-6" hidden>
+
+            <span class="eyebrow">LITTLE THINGS, BIG FEELINGS</span>
+
+            <h2>Reasons Why You Are So Special</h2>
+
+            <p>Tap each heart to reveal a little message.</p>
+
+            <div class="reasons-grid">
+
+                <button class="reason-card" onclick="revealReason(this)">
+                    <span class="reason-front">♡ 01</span>
+                    <span class="reason-message" hidden>
+                        Your smile makes ordinary days beautiful.
+                    </span>
+                </button>
+
+                <button class="reason-card" onclick="revealReason(this)">
+                    <span class="reason-front">♡ 02</span>
+                    <span class="reason-message" hidden>
+                        Your kindness makes the world feel warmer.
+                    </span>
+                </button>
+
+                <button class="reason-card" onclick="revealReason(this)">
+                    <span class="reason-front">♡ 03</span>
+                    <span class="reason-message" hidden>
+                        Your presence makes little moments meaningful.
+                    </span>
+                </button>
+
+                <button class="reason-card" onclick="revealReason(this)">
+                    <span class="reason-front">♡ 04</span>
+                    <span class="reason-message" hidden>
+                        Your laughter is one of my favourite sounds.
+                    </span>
+                </button>
+
+                <button class="reason-card" onclick="revealReason(this)">
+                    <span class="reason-front">♡ 05</span>
+                    <span class="reason-message" hidden>
+                        You inspire me simply by being yourself.
+                    </span>
+                </button>
+
+                <button class="reason-card" onclick="revealReason(this)">
+                    <span class="reason-front">♡ 06</span>
+                    <span class="reason-message" hidden>
+                        There is nobody else quite like you.
+                    </span>
+                </button>
+
+            </div>
+
+            <button class="primary-btn" onclick="goToPage(7)">
+                Time To Make A Wish →
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 7: INTERACTIVE BIRTHDAY CAKE -->
+
+        <section class="page" id="page-7" hidden>
+
+            <span class="eyebrow">A LITTLE BIRTHDAY MAGIC</span>
+
+            <h2>Close Your Eyes & Make A Wish</h2>
+
+            <p>May your most beautiful dreams come true.</p>
+
+            <div class="cake-container">
+
+                <div class="candles">
+
+                    <button class="candle" onclick="blowCandle(this)" aria-label="Blow out candle one">
+                        <span class="flame"></span>
+                    </button>
+
+                    <button class="candle" onclick="blowCandle(this)" aria-label="Blow out candle two">
+                        <span class="flame"></span>
+                    </button>
+
+                    <button class="candle" onclick="blowCandle(this)" aria-label="Blow out candle three">
+                        <span class="flame"></span>
+                    </button>
+
+                </div>
+
+                <div class="cake-top"></div>
+                <div class="cake-middle">Happy Birthday ♡</div>
+                <div class="cake-bottom"></div>
+                <div class="cake-plate"></div>
+
+            </div>
+
+            <p id="wish-message">Tap the candles to blow them out.</p>
+
+            <button class="primary-btn" onclick="goToPage(8)">
+                I Have Another Surprise →
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 8: SECRET GIFT -->
+
+        <section class="page" id="page-8" hidden>
+
+            <span class="eyebrow">JUST ONE MORE SURPRISE</span>
+
+            <h2>A Little Gift For You</h2>
+
+            <p>The most precious gifts are not always things.</p>
+
+            <button class="gift-box" id="gift-box"
+                    onclick="openGift()"
+                    aria-label="Open birthday gift">
+
+                <span class="gift-bow"></span>
+                <span class="gift-lid"></span>
+                <span class="gift-body"></span>
+                <span class="gift-ribbon"></span>
+
+            </button>
+
+            <p class="tap-hint">Tap to unwrap your gift</p>
+
+            <div class="gift-message" id="gift-message" hidden>
+
+                <h3>My Wish For You</h3>
+
+                <p>
+                    I hope this new chapter brings you peace,
+                    success, happiness, and countless reasons
+                    to smile.
+                </p>
+
+                <p>Never forget how incredibly special you are.</p>
+
+            </div>
+
+            <button class="primary-btn" onclick="goToPage(9)">
+                One Last Letter →
+            </button>
+
+        </section>
+
+
+        <!-- PAGE 9: EMOTIONAL LOVE LETTER -->
+
+        <section class="page" id="page-9" hidden>
+
+            <div class="letter-card final-letter">
+
+                <span class="eyebrow">WORDS FROM MY SOUL</span>
+
+                <h2>A Letter From My Heart</h2>
+
+                <p class="letter-greeting">My Dearest,</p>
+
+                <p>
+                    On your birthday, I wish I could gather every
+                    beautiful thing in this world and place it
+                    gently in your hands.
+                </p>
+
+                <p>
+                    You deserve a life filled with soft mornings,
+                    peaceful nights, genuine happiness,
+                    and dreams that slowly become reality.
+                </p>
+
+                <p>
+                    Thank you for being exactly who you are.
+                    For the smiles, the little moments,
+                    and the warmth you bring into my life.
+                </p>
+
+                <p>
+                    No matter where life takes us, I hope you
+                    always remember that your existence is
+                    something truly worth celebrating.
+                </p>
+
+                <p>
+                    May this birthday be the beginning of your
+                    most beautiful chapter yet.
+                </p>
+
+                <p class="signature">
+                    With love, today and always. ♡
+                </p>
+
+                <button class="primary-btn" onclick="goToPage(10)">
+                    A Final Little Message →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE 10: FINAL SURPRISE -->
+
+        <section class="page" id="page-10" hidden>
+
+            <div class="glowing-heart">♥</div>
+
+            <span class="eyebrow">TODAY, TOMORROW & ALWAYS</span>
+
+            <h1>You Are My Favourite<br>Kind Of Magic.</h1>
+
+            <p>
+                In a world full of ordinary moments,
+                you will always be something extraordinary.
+            </p>
+
+            <h2>Happy Birthday, My Love!</h2>
+
+            <p class="signature">
+                A little universe, created just for you.
+            </p>
+
+            <button class="primary-btn" onclick="replaySurprise()">
+                ♡ Experience It Again
+            </button>
+
+            <footer>Made with love | SoulfulPages</footer>
+
+        </section>
+
+    </main>
+
+    <!-- Page Navigation -->
+
+    <nav class="page-navigation" aria-label="Birthday pages">
+
+        <button id="previous-page" onclick="previousPage()">
+            ← Back
+        </button>
+
+        <span id="page-counter">01 / 10</span>
+
+        <button id="next-page" onclick="nextPage()">
+            Next →
+        </button>
+
+    </nav>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
